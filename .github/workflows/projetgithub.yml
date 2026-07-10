@@ -27,7 +27,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
+          cache: ${{ hashFiles('pom.xml') != '' && 'maven' || 'gradle' }}
 
       - name: Build with Maven
         if: ${{ hashFiles('pom.xml') != '' }}
